@@ -355,7 +355,7 @@ const NEEDS = ["plan.site","plan.book","plan.app","plan.system","plan.auto","pla
 
 /* =========================== prices, by market =========================== */
 const PRICES = {
-  eg:   { site: 15000, shop: 35000, app: 45000, system: 75000, auto: 20000, care: 2500 },   // Egyptian pounds (EGP)
+  eg:   { site: 15000, shop: 25000, app: 45000, system: 65000, auto: 20000, care: 2500 },   // Egyptian pounds (EGP)
   gulf: { site: 1500,  shop: 3500,  app: 4500,  system: 7500,  auto: 2000,  care: 200  },   // US dollars (USD)
 };
 const CUR = { eg: "EGP", gulf: "USD" };
