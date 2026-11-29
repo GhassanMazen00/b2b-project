@@ -34,7 +34,7 @@ const T = {
     "mq.7":"Cairo","mq.8":"Alexandria","mq.9":"Riyadh","mq.10":"Jeddah","mq.11":"Dubai","mq.12":"Kuwait City","mq.13":"Doha",
 
     "pb.label":"Business systems","pb.h2":"Stock, invoices and staff in one system",
-    "pb.p":"Each employee sees what their role allows, and nothing posts to the books until someone approves it. From $1,500, built in 4 to 6 weeks.",
+    "pb.p":"Each employee sees what their role allows, and nothing posts to the books until someone approves it. From {system}, built in 4 to 6 weeks.",
     "pb.btn":"See system prices",
 
     "tools.h2":"Works with WhatsApp and your payments.","tools.h2b":"Fawry, Paymob and InstaPay included.",
@@ -60,7 +60,7 @@ const T = {
     "a1":"Because the work takes less time. Modern tools remove the repetitive parts, so a job that takes two months elsewhere takes us two weeks, and we charge for the two weeks.",
     "q2":"Is the price final?","a2":"Yes. The quote is written and lists what is included. Anything extra is priced and agreed before it starts.",
     "q3":"Who owns the website and the domain?","a3":"You do. The domain is registered in your name and the code is handed over at the end.",
-    "q4":"Do I have to pay the $50 a month?","a4":"No. You can host it anywhere. The monthly care is for owners who would rather not handle hosting, backups and updates.",
+    "q4":"Do I have to pay the {care} a month?","a4":"No. You can host it anywhere. The monthly care is for owners who would rather not handle hosting, backups and updates.",
     "q5":"What does daily support mean?","a5":"A person answers on WhatsApp, Sunday to Thursday, within 24 hours and usually the same day.",
     "q6":"Do you work outside Egypt?","a6":"Yes, in Saudi Arabia, the UAE, Kuwait and Qatar. Meetings are online and Gulf prices show when you switch the market above.",
 
@@ -80,6 +80,7 @@ const T = {
     "foot.build":"Build","foot.studio":"Studio","foot.talk":"Talk to us","foot.tools":"Tools we connect",
     "foot.tm":"Product names and logos are trademarks of their owners.",
     "gate.label":"Choose a language",
+    "price.h2.eg":"Prices in Egyptian pounds (EGP).","price.h2.gulf":"Prices in US dollars (USD).",
     "set.label":"Settings","set.lang":"Language","set.theme":"Theme","theme.dark":"Dark","theme.light":"Light",
     "hero.sr":": websites, booking pages, apps and business systems for Egypt and the Gulf",
     "hero.lead":"Websites, bookings, apps and systems for Egypt and the Gulf.",
@@ -110,7 +111,7 @@ const T = {
     "plan.care.per":" a month","care.alt":"The monthly care panel: last backup, uptime, the certificate date and the change hours used",
     "care.h":"nileclinic.com · this month","care.r1":"Last backup","care.v1":"Today, 03:00","care.r2":"Online","care.v2":"99.98%",
     "care.r3":"Security certificate","care.v3":"Renews 12 August","care.r4":"Changes used","care.v4":"1 h 20 of 2 h",
-    "wa.alt":"The quote arriving on WhatsApp: a website, $300, live on 24 March","wa.online":"online","wa.day":"Today",
+    "wa.alt":"The quote arriving on WhatsApp: a website, with its price, live on 24 March","wa.online":"online","wa.day":"Today",
     "wa.q":"Hi, we need a site for the clinic in Arabic and English, with booking.","wa.a1":"Here is your quote for Nile Dental:",
     "wa.qt":"Website, five pages","wa.l1":"Arabic and English","wa.l2":"Booking button and map","wa.l3":"Live on 24 March",
     "wa.a2":"Reply OK and we start on Sunday.","wa.ok":"OK 👍",
@@ -203,7 +204,7 @@ const T = {
     "mq.7":"القاهرة","mq.8":"الإسكندرية","mq.9":"الرياض","mq.10":"جدة","mq.11":"دبي","mq.12":"الكويت","mq.13":"الدوحة",
 
     "pb.label":"أنظمة إدارة الأعمال","pb.h2":"المخزون والفواتير والموظفين في نظام واحد",
-    "pb.p":"كل موظف بيشوف اللي صلاحيته تسمح بيه، ومفيش حاجة بتترحّل للدفاتر قبل ما حد يوافق. من ١٥٠٠ دولار، والتنفيذ من ٤ لـ ٦ أسابيع.",
+    "pb.p":"كل موظف بيشوف اللي صلاحيته تسمح بيه، ومفيش حاجة بتترحّل للدفاتر قبل ما حد يوافق. من {system}، والتنفيذ من ٤ لـ ٦ أسابيع.",
     "pb.btn":"شوف أسعار الأنظمة",
 
     "tools.h2":"بيشتغل مع واتساب ومع طرق الدفع.","tools.h2b":"فوري وباي موب وإنستاباي ضمنها.",
@@ -229,7 +230,7 @@ const T = {
     "a1":"لأن الشغل بياخد وقت أقل. الأدوات الحديثة بتشيل الجزء المتكرر، فالمشروع اللي بياخد شهرين عند غيرنا بناخده في أسبوعين، وبنحاسبك على الأسبوعين.",
     "q2":"السعر نهائي؟","a2":"أيوه. العرض مكتوب وفيه كل اللي داخل. أي إضافة بتتسعّر ونتفق عليها قبل ما تبدأ.",
     "q3":"الموقع والدومين ملك مين؟","a3":"ملكك إنت. الدومين بيتسجل باسمك والكود بيتسلّم لك في الآخر.",
-    "q4":"لازم أدفع الـ ٥٠ دولار في الشهر؟","a4":"لأ. تقدر تستضيفه في أي مكان. المتابعة الشهرية لأصحاب الشغل اللي مش عايزين يتعاملوا مع الاستضافة والنسخ الاحتياطي والتحديثات.",
+    "q4":"لازم أدفع الـ {care} في الشهر؟","a4":"لأ. تقدر تستضيفه في أي مكان. المتابعة الشهرية لأصحاب الشغل اللي مش عايزين يتعاملوا مع الاستضافة والنسخ الاحتياطي والتحديثات.",
     "q5":"يعني إيه دعم يومي؟","a5":"في حد بيرد عليك على واتساب، من الأحد للخميس، خلال ٢٤ ساعة وغالباً في نفس اليوم.",
     "q6":"بتشتغلوا برة مصر؟","a6":"أيوه، في السعودية والإمارات والكويت وقطر. الاجتماعات أونلاين وأسعار الخليج بتظهر لما تغيّر السوق فوق.",
 
@@ -249,6 +250,7 @@ const T = {
     "foot.build":"اللي بنبنيه","foot.studio":"الاستوديو","foot.talk":"كلّمنا","foot.tools":"الأدوات اللي بنربطها",
     "foot.tm":"أسماء المنتجات وشعاراتها علامات تجارية لأصحابها.",
     "gate.label":"اختار اللغة",
+    "price.h2.eg":"الأسعار بالجنيه المصري.","price.h2.gulf":"الأسعار بالدولار الأمريكي (USD).",
     "set.label":"الإعدادات","set.lang":"اللغة","set.theme":"المظهر","theme.dark":"داكن","theme.light":"فاتح",
     "hero.sr":": مواقع وصفحات حجز وتطبيقات وأنظمة للشركات في مصر والخليج",
     "hero.lead":"مواقع وحجوزات وتطبيقات وأنظمة لمصر والخليج.",
@@ -279,7 +281,7 @@ const T = {
     "plan.care.per":" في الشهر","care.alt":"لوحة المتابعة الشهرية: آخر نسخة احتياطية ونسبة التشغيل وتاريخ الشهادة وساعات التعديل",
     "care.h":"nileclinic.com · الشهر ده","care.r1":"آخر نسخة احتياطية","care.v1":"النهارده، ٣:٠٠ ص","care.r2":"شغال","care.v2":"٩٩٫٩٨٪",
     "care.r3":"شهادة الأمان","care.v3":"بتتجدد ١٢ أغسطس","care.r4":"التعديلات المستخدمة","care.v4":"ساعة و٢٠ من ساعتين",
-    "wa.alt":"عرض السعر واصل على واتساب: موقع بـ ٣٠٠ دولار، يشتغل ٢٤ مارس","wa.online":"متصل","wa.day":"النهارده",
+    "wa.alt":"عرض السعر واصل على واتساب: موقع بسعره، يشتغل ٢٤ مارس","wa.online":"متصل","wa.day":"النهارده",
     "wa.q":"أهلاً، محتاجين موقع للعيادة بالعربي والإنجليزي، وفيه حجز.","wa.a1":"ده عرض السعر لنايل دنتال:",
     "wa.qt":"موقع، خمس صفحات","wa.l1":"عربي وإنجليزي","wa.l2":"زر حجز وخريطة","wa.l3":"يشتغل ٢٤ مارس",
     "wa.a2":"رد بـ تمام ونبدأ يوم الأحد.","wa.ok":"تمام 👍",
@@ -353,12 +355,20 @@ const NEEDS = ["plan.site","plan.book","plan.app","plan.system","plan.auto","pla
 
 /* =========================== prices, by market =========================== */
 const PRICES = {
-  eg:   { site: 300,  shop: 700,  app: 900,  system: 1500, auto: 400,  care: 50  },
-  gulf: { site: 1500, shop: 3500, app: 4500, system: 7500, auto: 2000, care: 200 },
+  eg:   { site: 15000, shop: 35000, app: 45000, system: 75000, auto: 20000, care: 2500 },   // Egyptian pounds (EGP)
+  gulf: { site: 1500,  shop: 3500,  app: 4500,  system: 7500,  auto: 2000,  care: 200  },   // US dollars (USD)
 };
+const CUR = { eg: "EGP", gulf: "USD" };
 let market = "eg";
 try { market = localStorage.getItem("axiom.market") === "gulf" ? "gulf" : "eg"; } catch {}
-const money = (n) => "$" + n.toLocaleString("en-US");
+// in a sentence: "$300" or "EGP 15,000" (Arabic: "15,000 جنيه"); on a price card the number alone, the currency beside it
+const money = (n, m = market) => {
+  const v = n.toLocaleString("en-US");
+  if (CUR[m] === "USD") return "$" + v;
+  return lang === "ar" ? v + " جنيه" : "EGP " + v;
+};
+const figure = (n, m = market) => (CUR[m] === "USD" ? "$" : "") + n.toLocaleString("en-US");
+const curLabel = (m = market) => (CUR[m] === "USD" ? "USD" : lang === "ar" ? "جنيه" : "EGP");
 
 /* =========================== language =========================== */
 let lang = null;
@@ -429,7 +439,10 @@ function openGate() {
 }
 
 function paintPrices() {
-  for (const n of $$("[data-price]")) n.textContent = money(PRICES[market][n.dataset.price]);
+  for (const n of $$("[data-price]")) n.textContent = (n.closest(".price") ? figure : money)(PRICES[market][n.dataset.price]);
+  for (const n of $$(".price__cur")) n.textContent = curLabel();
+  const h = $('[data-i18n="price.h2"]');
+  if (h) h.textContent = T[lang][market === "gulf" ? "price.h2.gulf" : "price.h2.eg"];
   $("#mEG").setAttribute("aria-selected", String(market === "eg"));
   $("#mGulf").setAttribute("aria-selected", String(market === "gulf"));
 }
