@@ -469,3 +469,54 @@ html[data-theme="light"] #gate { background: rgb(243 240 232 / .7); }
 @media (max-width: 639px) { .grid.plans { grid-template-columns: minmax(0, 1fr) !important; } }
 #gate .gate__mark { width: 56px; height: 56px; }
 .footer__mark .logo-mark { width: 1.1em; height: 1.1em; }
+
+/* ================================================================ the website card, wide; at Christmas, under snow */
+#prices .plan--site { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-6) var(--s-7);
+  align-items: start; overflow: hidden; isolation: isolate; }
+#prices .plan--site .plan__lead { display: grid; gap: var(--s-4); align-content: start; position: relative; z-index: 2; }
+#prices .plan--site .checks { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); margin: 0; position: relative; z-index: 2; align-self: center; }
+#prices .plan--site .plan__btn { width: max-content; margin-top: var(--s-2); }
+.xmas__badge, .xmas__was, .xmas__snow, .xmas__bank, .xmas__left { display: none; }
+@media (max-width: 1023px) { #prices .plan--site { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) { #prices .plan--site .checks { grid-template-columns: minmax(0, 1fr); } #prices .plan--site .plan__btn { width: 100%; } }
+
+.plan--site.is-xmas { --ice: #cfe0ff; border-color: color-mix(in oklab, #8fb0ff 45%, transparent); color: #eef3ff;
+  background: radial-gradient(90% 120% at 85% -10%, rgb(93 124 255 / .45), transparent 60%),
+              radial-gradient(60% 80% at 0% 110%, rgb(140 200 255 / .18), transparent 60%),
+              linear-gradient(160deg, #101a3d 0%, #0b1028 55%, #070a18 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 30px 80px -40px rgb(51 88 230 / .7); }
+.plan--site.is-xmas :is(h3, .checks li) { color: #eef3ff; }
+.plan--site.is-xmas .muted { color: #a9b6d8; }
+.plan--site.is-xmas .checks li::before { content: "*"; color: var(--ice); font-weight: 600; }
+.plan--site.is-xmas .price__cur { color: #a9b6d8; }
+.plan--site.is-xmas .xmas__badge { display: inline-flex; align-items: center; gap: 8px; width: max-content; padding: 7px 14px 7px 11px; border-radius: 999px;
+  font: 500 13px/1 "JetBrains Mono", "Readex Pro", monospace; color: #0b1028; background: linear-gradient(180deg, #ffffff, #d9e5ff);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .5), 0 8px 24px -10px rgb(160 190 255 / .9); }
+.plan--site.is-xmas .xmas__badge svg { color: #3358e6; animation: xm-turn 9s linear infinite; }
+.plan--site.is-xmas .xmas__sep { opacity: .45; }
+.plan--site.is-xmas .xmas__was { display: inline; margin-inline-end: 12px; font: 400 22px/1 "JetBrains Mono", monospace; color: #8a97bd;
+  text-decoration: line-through; text-decoration-color: #ff6b81; text-decoration-thickness: 2px; }
+.plan--site.is-xmas .t-stat { color: #fff; text-shadow: 0 0 24px rgb(160 190 255 / .55); }
+.plan--site.is-xmas .xmas__left { display: inline; color: var(--ice); }
+.plan--site.is-xmas .plan__btn { background: #fff; color: #0b1028; border-color: #fff; }
+.plan--site.is-xmas .plan__btn:hover { background: #dfe8ff; }
+.plan--site.is-xmas .price { display: flex; align-items: baseline; flex-wrap: wrap; }
+
+/* the falling snow and the drift along the bottom */
+.plan--site.is-xmas .xmas__snow { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.xmas__snow i { position: absolute; top: -24px; left: var(--x); width: var(--s); height: var(--s); opacity: var(--o); color: #fff;
+  animation: xm-fall var(--t) linear var(--d) infinite; will-change: transform; }
+.xmas__snow .xd { border-radius: 50%; background: #fff; filter: blur(.4px); }
+.xmas__snow .xf svg { display: block; width: 100%; height: 100%; }
+@keyframes xm-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(var(--w), 120px, 0) rotate(90deg); }
+  50% { transform: translate3d(0, 240px, 0) rotate(180deg); }
+  75% { transform: translate3d(calc(var(--w) * -1), 360px, 0) rotate(270deg); }
+  100% { transform: translate3d(0, 520px, 0) rotate(360deg); }
+}
+@keyframes xm-turn { to { transform: rotate(360deg); } }
+.plan--site.is-xmas .xmas__bank { display: block; position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 26px; z-index: 1; fill: #e9f0ff; opacity: .92;
+  filter: drop-shadow(0 -4px 10px rgb(200 220 255 / .35)); }
+.plan--site.is-xmas { padding-bottom: calc(var(--s-6) + 14px); }
+@media (prefers-reduced-motion: reduce) { .xmas__snow i, .plan--site.is-xmas .xmas__badge svg { animation: none; } .xmas__snow i { top: calc(var(--x) * .8); } }

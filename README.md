@@ -19,7 +19,7 @@ taste, except where the brief asked for something else.
 | Work (tabs tour) | Five real example screens: a clinic site, a clinic's booking page, a delivery app, an invoices system, three automations. They move on by themselves every 7 s and pause on hover, focus or off screen |
 | Care | Automation (a lanes diagram) and monthly care (the owner's status panel), each with its order button |
 | One system | A hub diagram: your system in the middle, joined to clients, bookings, bills, income, expenses, stock, staff and reports, beside the line "Your whole business in one system" |
-| Prices | Egypt in Egyptian pounds (EGP), the Gulf in US dollars (USD), with an Egypt / Gulf switch: website, booking website (the featured plan; it can also be an online store with WhatsApp orders and cash on delivery), mobile app and business system, each with its full list of what is included and its order button |
+| Prices | Egypt in Egyptian pounds (EGP), the Gulf in US dollars (USD), with an Egypt / Gulf switch. The website runs full width on top; until 31 December it carries the Christmas offer in Egypt (EGP 5,000, the regular price struck through, the days left, falling snow), and goes back to its regular price by itself on 1 January. Below it: booking website (featured), online store (built from scratch with its own admin panel), mobile app and business system, each with its full list and order button |
 | Questions | Six answers, open |
 | Quote | The form, beside a phone showing the quote arriving on WhatsApp |
 | Footer | The close (one large button) and the dark footer |
@@ -27,7 +27,7 @@ taste, except where the brief asked for something else.
 A fine film grain moves over the whole page; it holds still for anyone who has asked their
 system for reduced motion.
 
-**Language and theme.** A popup asks Arabic or English on the first visit; after that both the language and the dark or light theme sit under the settings button in the header, and both are remembered.
+**Language and theme.** A popup asks Arabic or English on every visit, the last choice in focus; after that both the language and the dark or light theme sit under the settings button in the header, and both are remembered.
 Every string is in the `T` dictionary in `assets/js/site.js`; the example screens
 switch language and direction with the page.
 
@@ -44,7 +44,7 @@ The only light surfaces are inside the example screens, which are clients' sites
 | What | Where |
 |---|---|
 | All copy, both languages | `T` in `assets/js/site.js` |
-| Prices, both markets | `PRICES` in the same file (Egypt in EGP, the Gulf in USD; `CUR` names the currency) |
+| Prices, both markets | `PRICES` in the same file; the Christmas offer is `OFFER` (Egypt in EGP, the Gulf in USD; `CUR` names the currency) |
 | The example screens | the `.screen` blocks in `index.html` and `CLINIC` in `site.js`; their styles in `assets/css/screens.css` |
 | Form endpoint | `data-endpoint` on the quote form; until then it opens an email to `hello@axiom.example` |
 | Domain | the commented `canonical` line in the head |

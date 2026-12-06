@@ -81,6 +81,11 @@ const T = {
     "foot.tm":"Product names and logos are trademarks of their owners.",
     "gate.label":"Choose a language",
     "price.h2.eg":"Prices in Egyptian pounds (EGP).","price.h2.gulf":"Prices in US dollars (USD).",
+    "xmas.badge":"Christmas offer","xmas.until":"until 31 December","xmas.left":"· {n} days left",
+    "plan.store":"Online store","plan.store.t":"One-off · ready in 3 to 4 weeks","order.store":"Order an online store",
+    "plan.store.1":"Built from scratch, not on Shopify: no monthly platform fees","plan.store.2":"Your own admin panel for products, orders, stock and customers",
+    "plan.store.3":"Categories, sizes, colours and offers","plan.store.4":"Cart and checkout in Arabic and English","plan.store.5":"Cash on delivery, InstaPay or bank transfer",
+    "plan.store.6":"Delivery areas, each with its own fee","plan.store.7":"New orders on WhatsApp and email",
     "set.label":"Settings","set.lang":"Language","set.theme":"Theme","theme.dark":"Dark","theme.light":"Light",
     "hero.sr":": websites, booking pages, apps and business systems for Egypt and the Gulf",
     "hero.lead":"Websites, bookings, apps and systems for Egypt and the Gulf.",
@@ -251,6 +256,11 @@ const T = {
     "foot.tm":"أسماء المنتجات وشعاراتها علامات تجارية لأصحابها.",
     "gate.label":"اختار اللغة",
     "price.h2.eg":"الأسعار بالجنيه المصري.","price.h2.gulf":"الأسعار بالدولار الأمريكي (USD).",
+    "xmas.badge":"عرض الكريسماس","xmas.until":"لحد ٣١ ديسمبر","xmas.left":"· باقي {n} يوم",
+    "plan.store":"متجر أونلاين","plan.store.t":"مرة واحدة · جاهز في ٣ لـ ٤ أسابيع","order.store":"اطلب متجر أونلاين",
+    "plan.store.1":"مبني من الصفر، مش على شوبيفاي: من غير اشتراك شهري للمنصة","plan.store.2":"لوحة تحكم خاصة بيك للمنتجات والطلبات والمخزون والعملاء",
+    "plan.store.3":"أقسام ومقاسات وألوان وعروض","plan.store.4":"سلة ودفع بالعربي والإنجليزي","plan.store.5":"الدفع عند الاستلام أو إنستاباي أو تحويل بنكي",
+    "plan.store.6":"مناطق توصيل، لكل منطقة سعرها","plan.store.7":"الطلبات الجديدة بتوصلك على واتساب والإيميل",
     "set.label":"الإعدادات","set.lang":"اللغة","set.theme":"المظهر","theme.dark":"داكن","theme.light":"فاتح",
     "hero.sr":": مواقع وصفحات حجز وتطبيقات وأنظمة للشركات في مصر والخليج",
     "hero.lead":"مواقع وحجوزات وتطبيقات وأنظمة لمصر والخليج.",
@@ -351,13 +361,18 @@ const T = {
 };
 
 const HUB_ICONS = ["users","calendar-check","receipt","trending-up","wallet","package","user-cog","bar-chart-3"];
-const NEEDS = ["plan.site","plan.book","plan.app","plan.system","plan.auto","plan.care","f.notsure"];
+const NEEDS = ["plan.site","plan.book","plan.store","plan.app","plan.system","plan.auto","plan.care","f.notsure"];
 
 /* =========================== prices, by market =========================== */
 const PRICES = {
-  eg:   { site: 15000, shop: 25000, app: 45000, system: 65000, auto: 20000, care: 2500 },   // Egyptian pounds (EGP)
-  gulf: { site: 1500,  shop: 3500,  app: 4500,  system: 7500,  auto: 2000,  care: 200  },   // US dollars (USD)
+  eg:   { site: 15000, shop: 7500, store: 10000, app: 45000, system: 65000, auto: 20000, care: 2500 },   // Egyptian pounds (EGP)
+  gulf: { site: 1500,  shop: 3500, store: 4000,  app: 4500,  system: 7500,  auto: 2000,  care: 200  },   // US dollars (USD)
 };
+/* the Christmas offer: Egypt's website at 5,000 until the last minute of 31 December (Cairo time, UTC+2),
+   then the regular price comes back by itself */
+const OFFER = { market: "eg", key: "site", price: 5000, until: Date.UTC(2026, 11, 31, 22, 0) };
+const offerOn = (m = market) => m === OFFER.market && Date.now() < OFFER.until;
+const priceOf = (m, k) => (k === OFFER.key && offerOn(m) ? OFFER.price : PRICES[m][k]);
 const CUR = { eg: "EGP", gulf: "USD" };
 let market = "eg";
 try { market = localStorage.getItem("axiom.market") === "gulf" ? "gulf" : "eg"; } catch {}
@@ -378,7 +393,7 @@ function fill(key, el) {
   let v = T[lang][key];
   if (v === undefined) return;
   // a panel line carries its price as {id}, so the market switch and the language share one sentence
-  if (v.includes("{")) { el.innerHTML = v.replace(/\{(\w+)\}/g, (_, k) => `<b data-price="${k}">${money(PRICES[market][k])}</b>`); return; }
+  if (v.includes("{")) { el.innerHTML = v.replace(/\{(\w+)\}/g, (_, k) => `<b data-price="${k}">${money(priceOf(market, k))}</b>`); return; }
   el.textContent = v;
 }
 
@@ -435,11 +450,17 @@ function openGate() {
   for (const b of $$(".gate__btn", gate)) b.addEventListener("click", () => choose(b.dataset.lang));
   addEventListener("keydown", (e) => { if (e.key === "Escape" && gate.isConnected) choose(lang); });
   document.body.classList.add("is-locked");
-  setTimeout(() => { gate.classList.add("is-open"); $(".gate__btn", gate).focus({ preventScroll: true }); }, 120);
+  setTimeout(() => { gate.classList.add("is-open"); ($(`.gate__btn[data-lang="${lang}"]`, gate) || $(".gate__btn", gate)).focus({ preventScroll: true }); }, 120);
 }
 
 function paintPrices() {
-  for (const n of $$("[data-price]")) n.textContent = (n.closest(".price") ? figure : money)(PRICES[market][n.dataset.price]);
+  for (const n of $$("[data-price]")) n.textContent = (n.closest(".price") ? figure : money)(priceOf(market, n.dataset.price));
+  // the offer: the regular price struck through, the days left, and the snow, in Egypt only
+  const on = offerOn();
+  for (const c of $$("[data-offer]")) c.classList.toggle("is-xmas", on);
+  for (const n of $$("[data-price-was]")) n.textContent = on ? figure(PRICES[market][n.dataset.priceWas]) : "";
+  const left = Math.max(1, Math.ceil((OFFER.until - Date.now()) / 864e5));
+  for (const n of $$("[data-xmas-left]")) n.textContent = on ? T[lang]["xmas.left"].replace("{n}", left.toLocaleString(lang === "ar" ? "ar-EG" : "en-US")) : "";
   for (const n of $$(".price__cur")) n.textContent = curLabel();
   const h = $('[data-i18n="price.h2"]');
   if (h) h.textContent = T[lang][market === "gulf" ? "price.h2.gulf" : "price.h2.eg"];
@@ -579,7 +600,7 @@ function countUp(scope) {
 buildClinics();
 const chosen = lang === "ar" || lang === "en";
 applyLang(chosen ? lang : ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en"), chosen);
-if (chosen) { $("#gate").remove(); introWhenReady(); } else openGate();   // (the head script usually starts the intro first)
+openGate();   // the language is asked on every landing
 settings();
 
 for (const b of [$("#mEG"), $("#mGulf")]) b.addEventListener("click", () => {
@@ -683,4 +704,20 @@ function settings() {
     for (let i = 0; i < N; i++) paths[i].setAttribute("d", shape(i, tt));
   };
   requestAnimationFrame(frame);
+})();
+
+/* =========================== the Christmas card's snow =========================== */
+(function snow() {
+  const box = $(".xmas__snow");
+  if (!box) return;
+  const flake = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/></svg>';
+  let html = "";
+  for (let i = 0; i < 34; i++) {
+    const r = (n) => (Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1;
+    const a = Math.abs(r(1)), b = Math.abs(r(2)), c = Math.abs(r(3)), d = Math.abs(r(4));
+    const dot = i % 3 !== 0;   // two in three are soft dots, one in three a drawn flake
+    const size = dot ? 2 + a * 4 : 9 + a * 9;
+    html += `<i class="${dot ? "xd" : "xf"}" style="--x:${(b * 100).toFixed(1)}%;--s:${size.toFixed(1)}px;--t:${(7 + c * 9).toFixed(1)}s;--d:-${(d * 16).toFixed(1)}s;--w:${(10 + a * 26).toFixed(0)}px;--o:${(0.35 + b * 0.6).toFixed(2)}">${dot ? "" : flake}</i>`;
+  }
+  box.innerHTML = html;
 })();
