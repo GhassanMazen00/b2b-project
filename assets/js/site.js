@@ -1,4 +1,4 @@
-/* Axiom — the page's own script: the copy in Arabic and English, the language popup the client
+/* Northbit — the page's own script: the copy in Arabic and English, the language popup the client
    asked for, the examples that advance by themselves (the client's brief), the example screens
    scaled into their frames, and the market switch on the prices. Nav, tabs, the form, the moment,
    the scene, hovers and the diagram are the kit's (system.js, motion.js, scenes.js, mount.js). */
@@ -13,8 +13,8 @@ const T = {
     "nav.work":"Work","nav.system":"Systems","nav.prices":"Prices","nav.faq":"Questions",
     "cta.quote":"Get a quote","cta.work":"See the work",
     "hero.h1":"Web, app and system studio in Cairo",
-    "hero.lead":"Websites, online stores, apps and the systems behind them, built for the way business is done here.","hero.art":"The Axiom mark, a folded peak, drawn in lines",
-    "hero.alt":"A dental clinic's website built by Axiom, with its prices, doctors and booking button",
+    "hero.lead":"Websites, online stores, apps and the systems behind them, built for the way business is done here.","hero.art":"The Northbit mark, a folded peak, drawn in lines",
+    "hero.alt":"A dental clinic's website built by Northbit, with its prices, doctors and booking button",
 
     "work.h2":"Websites, stores, apps and systems.","work.h2b":"Pick one to see it.",
     "tab.site":"Get a website","tab.store":"Sell online","tab.app":"Launch an app",
@@ -188,8 +188,8 @@ const T = {
     "nav.work":"أعمالنا","nav.system":"الأنظمة","nav.prices":"الأسعار","nav.faq":"أسئلة",
     "cta.quote":"اطلب عرض سعر","cta.work":"شوف الشغل",
     "hero.h1":"استوديو مواقع وتطبيقات وأنظمة في القاهرة",
-    "hero.lead":"مواقع ومتاجر إلكترونية وتطبيقات والأنظمة اللي وراها، مبنية على طريقة الشغل هنا.","hero.art":"شعار أكسيوم، قمة مطوية مرسومة بالخطوط",
-    "hero.alt":"موقع عيادة أسنان من تنفيذ أكسيوم، فيه الأسعار والأطباء وزر الحجز",
+    "hero.lead":"مواقع ومتاجر إلكترونية وتطبيقات والأنظمة اللي وراها، مبنية على طريقة الشغل هنا.","hero.art":"شعار نورثبيت، قمة مطوية مرسومة بالخطوط",
+    "hero.alt":"موقع عيادة أسنان من تنفيذ نورثبيت، فيه الأسعار والأطباء وزر الحجز",
 
     "work.h2":"مواقع ومتاجر وتطبيقات وأنظمة.","work.h2b":"اختار واحدة وشوفها.",
     "tab.site":"اعمل موقعك","tab.store":"بيع أونلاين","tab.app":"نزّل تطبيقك",
@@ -375,7 +375,7 @@ const offerOn = (m = market) => m === OFFER.market && Date.now() < OFFER.until;
 const priceOf = (m, k) => (k === OFFER.key && offerOn(m) ? OFFER.price : PRICES[m][k]);
 const CUR = { eg: "EGP", gulf: "USD" };
 let market = "eg";
-try { market = localStorage.getItem("axiom.market") === "gulf" ? "gulf" : "eg"; } catch {}
+try { market = localStorage.getItem("northbit.market") === "gulf" ? "gulf" : "eg"; } catch {}
 // in a sentence: "$300" or "EGP 15,000" (Arabic: "15,000 جنيه"); on a price card the number alone, the currency beside it
 const money = (n, m = market) => {
   const v = n.toLocaleString("en-US");
@@ -387,7 +387,7 @@ const curLabel = (m = market) => (CUR[m] === "USD" ? "USD" : lang === "ar" ? "ج
 
 /* =========================== language =========================== */
 let lang = null;
-try { lang = localStorage.getItem("axiom.lang"); } catch {}
+try { lang = localStorage.getItem("northbit.lang"); } catch {}
 
 function fill(key, el) {
   let v = T[lang][key];
@@ -429,7 +429,7 @@ function applyLang(next, keep = true) {
   for (const b of $$("[data-set-lang]")) b.setAttribute("aria-pressed", String(b.dataset.setLang === lang));
   paintPrices();
   requestAnimationFrame(fitScreens);
-  if (keep) { try { localStorage.setItem("axiom.lang", lang); } catch {} }
+  if (keep) { try { localStorage.setItem("northbit.lang", lang); } catch {} }
 }
 
 /* The client asked for the language to be asked once, as a popup over the live page. The page
@@ -605,7 +605,7 @@ settings();
 
 for (const b of [$("#mEG"), $("#mGulf")]) b.addEventListener("click", () => {
   market = b.dataset.market;
-  try { localStorage.setItem("axiom.market", market); } catch {}
+  try { localStorage.setItem("northbit.market", market); } catch {}
   paintPrices();
 });
 // a plan's own button picks its kind of work in the form
@@ -635,7 +635,7 @@ function introWhenReady() {
 function applyTheme(next, keep = true) {
   const d = document.documentElement;
   if (next === "light") d.dataset.theme = "light"; else delete d.dataset.theme;
-  if (keep) { try { localStorage.setItem("axiom.theme", next); } catch {} }
+  if (keep) { try { localStorage.setItem("northbit.theme", next); } catch {} }
   const meta = $('meta[name="theme-color"]');
   if (meta) meta.content = next === "light" ? "#f3f0e8" : "#0b0b0d";
   for (const b of $$("[data-set-theme]")) b.setAttribute("aria-pressed", String(b.dataset.setTheme === next));

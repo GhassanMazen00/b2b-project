@@ -1,4 +1,4 @@
-# Axiom
+# Northbit
 
 Marketing site for a studio that builds websites, online stores, mobile apps,
 business systems and automation for companies in Egypt and the Gulf.
@@ -15,7 +15,7 @@ taste, except where the brief asked for something else.
 | Section | What it shows |
 |---|---|
 | Header | A glass capsule floating over the page: four links, the name in the middle, a settings button (language, dark or light) and the main button. On phones and tablets, the kit's solid bar with the settings button, the main button and the menu sheet |
-| Hero | Centred: the logo drawn large (its fifteen contour lines draw in one by one, then the land keeps rolling slowly, the crest in cobalt), the name **axiom** with a blinking cursor, a one-line `>` prompt and two buttons, over `dot-terrain`, a field of light points rolling toward a horizon |
+| Hero | Centred: the logo drawn large (its fifteen contour lines draw in one by one, then the land keeps rolling slowly, the crest in cobalt), the name **northbit** with a blinking cursor, a one-line `>` prompt and two buttons, over `dot-terrain`, a field of light points rolling toward a horizon |
 | Work (tabs tour) | Five real example screens: a clinic site, a clinic's booking page, a delivery app, an invoices system, three automations. They move on by themselves every 7 s and pause on hover, focus or off screen |
 | Care | Automation (a lanes diagram) and monthly care (the owner's status panel), each with its order button |
 | One system | A hub diagram: your system in the middle, joined to clients, bookings, bills, income, expenses, stock, staff and reports, beside the line "Your whole business in one system" |
@@ -46,8 +46,8 @@ The only light surfaces are inside the example screens, which are clients' sites
 | All copy, both languages | `T` in `assets/js/site.js` |
 | Prices, both markets | `PRICES` in the same file; the Christmas offer is `OFFER` (Egypt in EGP, the Gulf in USD; `CUR` names the currency) |
 | The example screens | the `.screen` blocks in `index.html` and `CLINIC` in `site.js`; their styles in `assets/css/screens.css` |
-| Form endpoint | `data-endpoint` on the quote form; until then it opens an email to `hello@axiom.example` |
-| Domain | the commented `canonical` line in the head |
+| Form endpoint | `data-endpoint` on the quote form; until then it opens an email to `hello@northbit.online` |
+| Domain | northbit.online (the `canonical` line in the head) |
 
 ## Checked
 
