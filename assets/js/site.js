@@ -86,7 +86,7 @@ const T = {
     "plan.store.1":"Built from scratch, not on Shopify: no monthly platform fees","plan.store.2":"Your own admin panel for products, orders, stock and customers",
     "plan.store.3":"Categories, sizes, colours and offers","plan.store.4":"Cart and checkout in Arabic and English","plan.store.5":"Cash on delivery, InstaPay or bank transfer",
     "plan.store.6":"Delivery areas, each with its own fee","plan.store.7":"New orders on WhatsApp and email",
-    "set.label":"Settings","set.lang":"Language","set.theme":"Theme","theme.dark":"Dark","theme.light":"Light",
+    "set.label":"Settings","set.lang":"Language","set.theme":"Theme","set.motion":"Motion","motion.on":"On","motion.off":"Off","theme.dark":"Dark","theme.light":"Light",
     "hero.sr":": websites, booking pages, apps and business systems for Egypt and the Gulf",
     "hero.lead":"Websites, bookings, apps and systems for Egypt and the Gulf.",
     "cta.work":"See what we build",
@@ -261,7 +261,7 @@ const T = {
     "plan.store.1":"مبني من الصفر، مش على شوبيفاي: من غير اشتراك شهري للمنصة","plan.store.2":"لوحة تحكم خاصة بيك للمنتجات والطلبات والمخزون والعملاء",
     "plan.store.3":"أقسام ومقاسات وألوان وعروض","plan.store.4":"سلة ودفع بالعربي والإنجليزي","plan.store.5":"الدفع عند الاستلام أو إنستاباي أو تحويل بنكي",
     "plan.store.6":"مناطق توصيل، لكل منطقة سعرها","plan.store.7":"الطلبات الجديدة بتوصلك على واتساب والإيميل",
-    "set.label":"الإعدادات","set.lang":"اللغة","set.theme":"المظهر","theme.dark":"داكن","theme.light":"فاتح",
+    "set.label":"الإعدادات","set.lang":"اللغة","set.theme":"المظهر","set.motion":"الحركة","motion.on":"تشغيل","motion.off":"إيقاف","theme.dark":"داكن","theme.light":"فاتح",
     "hero.sr":": مواقع وصفحات حجز وتطبيقات وأنظمة للشركات في مصر والخليج",
     "hero.lead":"مواقع وحجوزات وتطبيقات وأنظمة لمصر والخليج.",
     "cta.work":"شوف بنعمل إيه",
@@ -671,6 +671,16 @@ function settings() {
     retintField();
   });
   applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark", false);
+  // motion: the head script reads the choice before anything starts, so a change reloads the page
+  const motionOff = document.documentElement.classList.contains("motion-off");
+  for (const b of $$("[data-set-motion]", pop)) {
+    b.setAttribute("aria-pressed", String((b.dataset.setMotion === "off") === motionOff));
+    b.addEventListener("click", () => {
+      if ((b.dataset.setMotion === "off") === motionOff) return;
+      try { localStorage.setItem("northbit.motion", b.dataset.setMotion); } catch {}
+      location.reload();
+    });
+  }
 }
 
 /* =========================== the logo: the hero's terrain keeps rolling =========================== */

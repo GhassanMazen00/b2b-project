@@ -27,7 +27,7 @@ taste, except where the brief asked for something else.
 A fine film grain moves over the whole page; it holds still for anyone who has asked their
 system for reduced motion.
 
-**Language and theme.** A popup asks Arabic or English on every visit, the last choice in focus; after that both the language and the dark or light theme sit under the settings button in the header, and both are remembered.
+**Language, theme and motion.** A popup asks Arabic or English on every visit, the last choice in focus; the settings button in the header holds the language, dark or light, and motion on or off, all remembered. Motion plays even when the phone asks sites to reduce it (many Android phones do whenever battery saver is on); a visitor who wants it still turns it off in the settings.
 Every string is in the `T` dictionary in `assets/js/site.js`; the example screens
 switch language and direction with the page.
 
@@ -56,7 +56,8 @@ The kit's own checks, in headless Chromium:
 - `copy-lint`: 0 FAIL, 0 WARN.
 - `layout/check.mjs` at 1440x900, 1024x768, 820x1180, 768x1024 and 390x844: no findings.
 - The page's motion: the hero's field of points, the logo, the examples, the marquee row, the diagrams
-  and the grain. All of it runs on phones too, with no pause buttons; it holds still only under reduced motion.
+  and the grain. All of it runs on phones too, with no pause buttons; it holds still only when the visitor turns motion off in the settings.
+- No sideways overflow from 280px wide up, the width Android gives when its text or display size is set large.
   The hero's opening waits for the fonts and the first frame of the field, so it plays in one piece.
 
 ## Still to do

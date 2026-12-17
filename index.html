@@ -15,7 +15,7 @@
 <link rel="canonical" href="https://northbit.online/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<script>(function(){var d=document.documentElement;d.classList.add("js-intro");try{if(localStorage.getItem("northbit.theme")==="light"){d.dataset.theme="light";}}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement,off=false;d.classList.add("js-intro");try{if(localStorage.getItem("northbit.theme")==="light"){d.dataset.theme="light";}off=localStorage.getItem("northbit.motion")==="off";}catch(e){}if(off){d.classList.add("motion-off");}var mm=window.matchMedia&&window.matchMedia.bind(window);if(!mm)return;window.matchMedia=function(q){if(/prefers-reduced-motion/.test(q)){var m=/no-preference/.test(q)?!off:off,n=function(){};return{matches:m,media:q,onchange:null,addListener:n,removeListener:n,addEventListener:n,removeEventListener:n,dispatchEvent:function(){return false;}};}return mm(q);};})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Readex+Pro:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -99,6 +99,11 @@ html[lang="ar"] { --font-display: "Readex Pro", "JetBrains Mono", sans-serif; --
           <div class="set__seg" role="group" aria-label="Theme" data-i18n-label="set.theme">
             <button type="button" data-set-theme="dark" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><span data-i18n="theme.dark">Dark</span></button>
             <button type="button" data-set-theme="light" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span data-i18n="theme.light">Light</span></button>
+          </div>
+          <p class="set__t" data-i18n="set.motion">Motion</p>
+          <div class="set__seg" role="group" aria-label="Motion" data-i18n-label="set.motion">
+            <button type="button" data-set-motion="on" aria-pressed="false"><span data-i18n="motion.on">On</span></button>
+            <button type="button" data-set-motion="off" aria-pressed="false"><span data-i18n="motion.off">Off</span></button>
           </div>
         </div>
       </div>
